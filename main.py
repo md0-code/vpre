@@ -1,0 +1,45 @@
+import sys
+import os
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QIcon
+from src.config import AppConfig
+from src.gui import MainWindow
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+def main():
+    # Hide verbose Qt multimedia logs
+    os.environ["QT_LOGGING_RULES"] = "qt.multimedia.*.debug=false;qt.multimedia.*.info=false;qt.multimedia.*.warning=false"
+
+    # Set the App User Model ID on Windows so the taskbar icon is correctly displayed
+    if sys.platform == "win32":
+        import ctypes
+        
+        # Hide the console window if it spawned
+        ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 0)
+
+        myappid = 'vpre.webcam.preview.standalone.1' # arbitrary string
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+        
+    app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(resource_path("vpre_icon.png")))
+    
+    # Initialize Configuration
+    config = AppConfig()
+    
+    # Create and show Main Window
+    window = MainWindow(config)
+    window.show()
+    
+    sys.exit(app.exec())
+
+if __name__ == "__main__":
+    main()

@@ -14,7 +14,6 @@ env/
 build/
 dist/
 *.spec
-build.bat
 
 # Tool caches
 .pytest_cache/
@@ -31,3 +30,7 @@ Desktop.ini
 
 # Local recordings and generated media
 *.mp4
+
+# Local build log
+build_run.log
+build.bat

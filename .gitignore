@@ -1,19 +1,26 @@
+# Development files kept locally, never committed.
+/AGENTS.md
+/PLAN.md
+/ISSUES.md
+/TODO.md
+/docs/DEVELOPMENT.md
+/docs/dev/
+/work/
+
+# Build trees and the distribution.
+/build/
+/dist/
+*.spec
+
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
 *.so
-
-# Virtual environments
 .venv/
 venv/
 env/
-
-# Build artifacts
-build/
-dist/
-*.spec
 
 # Tool caches
 .pytest_cache/
@@ -31,6 +38,5 @@ Desktop.ini
 # Local recordings and generated media
 *.mp4
 
-# Local build log
-build_run.log
-build.bat
+# Local logs
+*.log

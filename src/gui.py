@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, pyqtSlot, QTimer
 from PyQt6.QtGui import QImage, QPixmap, QIcon, QPainter
 
-from src.config import AppConfig
+from config import AppConfig
 
 class VideoPreviewLabel(QLabel):
     def __init__(self):
@@ -42,7 +42,7 @@ class MainWindow(QMainWindow):
         self.config = config
         
         try:
-            from src.version import BUILD_NUMBER
+            from version import BUILD_NUMBER
             version_str = f" (Build {BUILD_NUMBER})"
         except ImportError:
             version_str = ""
@@ -257,7 +257,7 @@ class MainWindow(QMainWindow):
         initial_props = self.config.get_pin_properties(cam_name)
             
         # Defer import to this point to speed up global startup
-        from src.camera import CameraThread
+        from camera import CameraThread
             
         self.camera_thread = CameraThread(camera_index=cam_idx, initial_pin_props=initial_props)
         self.camera_thread.frame_ready.connect(self.update_frame)

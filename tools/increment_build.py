@@ -2,7 +2,7 @@ import os
 import re
 
 def increment_build():
-    version_file = os.path.join(os.path.dirname(__file__), "src", "version.py")
+    version_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "version.py")
     
     if not os.path.exists(version_file):
         with open(version_file, "w") as f:

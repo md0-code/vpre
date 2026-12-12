@@ -25,12 +25,12 @@ The app is built with PyQt6 for the UI, OpenCV for capture and recording, and py
 ## Requirements
 
 - Windows
-- Python 3.12 or newer
+- Python 3.11 or newer
 - A DirectShow-compatible webcam, capture card, or video input device
 
 This project is Windows-only in its current form because it relies on DirectShow and Windows-specific camera property pages.
 
-## Install
+## Install from source
 
 Create and activate a virtual environment, then install the dependencies.
 
@@ -43,42 +43,24 @@ python -m pip install -r requirements-dev.txt
 
 ## Run
 
-Start the desktop app with:
+Start the desktop app from source with:
 
 ```powershell
-python main.py
+python src/main.py
 ```
 
-## Typical Usage
+Or unpack the release archive `VPre-<version>-windows-x64.zip` and run `VPre.exe`; it needs no Python.
 
-1. Launch the app.
-2. Select the desired camera from `Video Source`.
-3. Click `Start`.
-4. If needed, click `Pin Properties` to choose the stream format exposed by the device.
-5. If needed, click `Driver Settings` for device-specific controls such as exposure or focus.
-6. Choose an aspect mode from `View`.
-7. Use `4:3` when the incoming image looks unnaturally widened and should be squeezed back to its original 4:3 proportions.
-8. Click `Record` to save an MP4 capture.
-9. Press `F11` to toggle fullscreen preview.
+## Build
 
-## Saved Settings
+Needs Python 3.11 or newer and the dependencies above. `tools\build.bat` creates the virtual environment, installs
+the requirements and builds `dist\VPre.exe` with PyInstaller; `python tools/build.py` does the build alone. The unpacked
+package is in `dist/`, the archive in `dist/releases/`.
 
-VPre stores these values through `QSettings`:
+## More
 
-- Last selected camera
-- Default camera
-- Autostart flag
-- Selected view aspect mode
-- Saved pin properties per camera
+The [notes](docs/NOTES.md) describe typical use and the saved settings.
 
-## Project Structure
-
-```text
-main.py              Application entry point
-increment_build.py   Build number incrementer
-requirements-dev.txt Runtime and packaging dependencies
-src/config.py        Persistent app settings
-src/camera.py        Camera capture thread and DirectShow pin handling
-src/gui.py           Main window and preview logic
-src/version.py       Build number
-```
+- [Changelog](docs/CHANGELOG.md)
+- [Third-party components](docs/THIRD_PARTY.md)
+- License: [GPLv3](LICENSE)

@@ -30,13 +30,15 @@ def main():
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
         
     app = QApplication(sys.argv)
-    app.setWindowIcon(QIcon(resource_path("vpre_icon.png")))
+    app_icon = QIcon(resource_path("vpre_icon.ico"))
+    app.setWindowIcon(app_icon)
     
     # Initialize Configuration
     config = AppConfig()
     
     # Create and show Main Window
     window = MainWindow(config)
+    window.setWindowIcon(app_icon)  # must be set on the window directly for the taskbar
     window.show()
     
     sys.exit(app.exec())
